@@ -1,6 +1,5 @@
 # CloudLookup Test Automation Framework
 
-🌐 **[中文版](README.md)**
 
 ## 📋 Project Overview
 
@@ -260,61 +259,3 @@ cd automation_framework/docker
 docker-compose down
 docker-compose up -d
 ```
-
-## 🛠 Troubleshooting
-
-### Common Issues
-
-1. **TestRail Authentication Failed (401)**
-   - Check if API key is correct
-   - Verify username format is correct
-
-2. **Database Connection Failed**
-   - Confirm database service is running
-   - Check connection settings
-
-3. **API Rate Limit (429)**
-   - Wait 1-2 minutes before retrying
-   - Reduce test execution frequency
-
-### Diagnostic Tools
-
-```bash
-# Check configuration
-python -c "
-import configparser
-cfg = configparser.ConfigParser()
-cfg.read('robin.cfg')
-print('Sections:', cfg.sections())
-"
-```
-
-## 🤝 Contributing
-
-1. Fork the project
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Support
-
-If you have questions or need assistance, please:
-
-1. Check the [Troubleshooting](#🛠-troubleshooting) section
-2. Check existing Issues
-3. Create a new Issue describing the problem
-
-## 🔗 Related Documents
-
-- [TestRail Setup Guide](TESTRAIL_SETUP_EN.md)
-- [Slack Setup Guide](SLACK_SETUP_EN.md)
-- [Architecture Refactoring Plan](ARCHITECTURE_REFACTOR_PLAN.md)
-
----
-
-**Happy Testing!** 🚀
