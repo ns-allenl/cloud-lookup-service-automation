@@ -1,0 +1,189 @@
+---
+kind: secret
+name: sonar_auth_token
+get:
+  path: secret/data/global/nsflight
+  name: sonar_token
+
+---
+kind: pipeline
+type: docker
+name: default
+
+global-variables:
+  debian_image: &test_pyl_plugin_image python:3.10-bookworm
+  environment: &default_environment
+    LC_ALL: C
+    PYL_BUILD_DIR: /code
+
+workspace:
+  base: /code
+
+steps:
+
+  - name: yaml-lint
+    image: artifactory-rd.netskope.io/org-tool-release-docker/ns-linter/yamllint-current:1.26.3
+    commands:
+      - "yamllint /code"
+
+  - name: lint
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - make lint
+
+  - name: update-dev-version
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - find . -name \_version.py -exec sed -i /__version__/s/\"/.dev$DRONE_BUILD_NUMBER\"/2 {} \;
+      - |
+        grep -Po '__version__ = "\K[^"]*' src/pytest_robin/_version.py > version.txt
+    when:
+      event:
+        - push
+        - pull_request
+
+  - name: update-tag-version
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - export TAG=${DRONE_TAG##v}
+      - find . -name \_version.py -exec sed -i "s/^__version__.*/__version__ = \"$TAG\""/ {} \;
+      - echo $TAG > version.txt
+    when:
+      event:
+        - tag
+
+  - name: test
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - cd /code
+      - make unit-test
+      # fix up the coverage report paths.
+      - |
+        sed -i -e "s,filename=\".tox/py310/lib/python3.10/site-packages,filename=\"src,g" \
+          results/coverage.xml
+      - |
+        sed -i -e "s,name=\".tox.py310.lib.python3.10.site-packages.,name=\",g" \
+          results/coverage.xml
+
+  - name: sonar-scan
+    image: artifactory-rd.netskope.io/org-tool-release-docker/ns-utilities/sonarscanner-current:24.92.259
+    environment:
+      SONAR_TOKEN:
+        from_secret: sonar_auth_token
+      SONAR_HOST_URL: "https://sonarqube.netskope.io"
+    when:
+      event:
+        - push
+      branch:
+        - master
+      instance:
+        include:
+          - "*.netskope.io"
+
+  - name: build_docs
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - pip install -r requirements-sphinx.txt
+      - cd docs
+      - make html
+
+  - name: create-distribution
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - make build
+
+  - name: publish-pypi-to-artifactory
+    image: plugins/pypi
+    settings:
+      username: drone
+      password:
+        from_secret: global_artifactory_password
+      repository: https://artifactory.netskope.io/artifactory/api/pypi/py-lark
+      distributions:
+        - sdist
+        - bdist_wheel
+      skip_build: true
+    when:
+      ref:
+        include:
+          - refs/tags/**
+          - refs/heads/master
+
+  - name: release-manifest-upload
+    # yamllint disable-line rule:line-length
+    image: artifactory-rd.netskope.io/org-base-release-docker/ns-builder/alpine-devtools-current:24.91.3034
+    volumes:
+      - name: sandbox-docker-sock
+        path: /var/run
+    environment:
+      <<: *default_environment
+    commands:
+      - echo "Uploading release data to manifest"
+      - export VERSION=$(cat version.txt)
+      - export GITHUB_TOKEN=$NS_GITHUB_TOKEN
+      - export MANIFEST_NAME=pytest_robin-release-$VERSION
+      - |
+        export MANIFEST=\
+        https://artifactory-rd.netskope.io/artifactory/ep-tools/ep-manifestserv/bootstrap/runepmanifestserv.sh
+      - wget $MANIFEST -O /tmp/runepmanifestserv.sh
+      - |
+        bash /tmp/runepmanifestserv.sh production invoke manifest add $MANIFEST_NAME --finalized \
+        --repo-dir /code --template /code/manifest_template.mt.yml -a version=$VERSION
+        bash /tmp/runepmanifestserv.sh production invoke service --manifest-name $MANIFEST_NAME \
+        --template /code/manifest_template.mt.yml -a version=$VERSION -a releaseCycleStage=release
+    when:
+      event:
+        - tag
+
+  # install pydocs on nsflight-pydocs server
+  - name: publish-pydocs
+    image: artifactory-rd.netskope.io/qe/citools/pydocs-publisher:1.2.0
+    commands:
+      - |
+        if [ -z "${DRONE_TAG}" ]; then \
+          export DEVELOP=true; \
+        fi
+      - export VERSION=$(cat version.txt)
+      - LIBRARY=pytest_robin /bin/sh -x /publish.sh
+    when:
+      ref:
+        include:
+          - refs/tags/**
+          - refs/heads/master
+      instance:
+        include:
+          - "*.netskope.io"
+
+  # clean the work dir
+  - name: clean-build
+    image: *test_pyl_plugin_image
+    environment:
+      <<: *default_environment
+    shell: /bin/bash
+    commands:
+      - make clean
+      - make clean-venv
+
+notifications:
+  slack_notify:
+    - when:
+        status: [success, failure]
+      channel: tre

@@ -1,0 +1,40 @@
+# This is the service manifest template file, used as a template to keep track of the service versions
+# in manifest service
+# Please do not delete/move this file, as it is part of an automation pipeline
+---
+kind: code-project.v1
+name: pytest_robin
+repo:
+  organization: netskope-qe
+  name: pytest_robin
+jira-config:
+  project: QM
+  components:
+    - pylark
+  primary-assignees:
+    - email: sganesh@netskope.com
+renovate:
+  enable: <?check for config file?>
+---
+kind: manifest.v1
+---
+kind: artifact.v1
+name: pytest_robin
+package-type: pypi
+artifactory-path: ns-pypi/pytest-robin/{{.version}}/pytest_robin-{{.version}}.tar.gz
+---
+kind: service.v1
+name: pytest_robin
+version: '{{.version}}'
+release-cycle-stage: '{{.releaseCycleStage}}'
+description: |
+  Plugin for sending test results to robin
+maintainers:
+  - sganesh@netskope.com
+  - svulpius@netskope.com
+  - rgommanduri@netskope.com
+deployments:
+  - type: non_deployable
+    artifacts:
+      - name: pytest_robin
+code-project-name: nsflight

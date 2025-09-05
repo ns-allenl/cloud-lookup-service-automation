@@ -1,0 +1,14 @@
+{"domain":"testing.cldlkp.bllen.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"1","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=1)"}
+{"domain":"testing.cldlkp.bllen.com/home","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"1","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=1)"}
+{"domain":"testing.cldlkp.bllen2.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"2","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=2)"}
+{"domain":"testing.cldlkp.bllen2.com/home","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"2","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=2)"}
+{"domain":"testing.cldlkp.bllen3.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"3","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=3)"}
+{"domain":"testing.cldlkp.bllen3.com/home","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"3","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=3)"}
+{"domain":"testing.cldlkp.bllen4.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"4","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=4)"}
+{"domain":"testing.cldlkp.bllen4.com/home","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"4","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=4)"}
+{"domain":"testing.cldlkp.bllen5.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"6","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=6)"}
+{"domain":"testing.cldlkp.bllen5.com/home","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"6","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=6)"}
+{"domain":"testing.cldlkp.bllen6.com","cat_id":"15,41","update_time":"2025-07-29T00:15:12Z","source_id":"7","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=others)"}
+{"domain":"testing.cldlkp.bllen6.com/home","cat_id":"549","update_time":"2025-07-29T00:15:12Z","source_id":"549","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"Initial data (source_id=parked domain)"}
+{"domain":"testing.cldlkp.bllen7.com","cat_id":"1,2,3,4,5,6,7,8,9,10,34,586","update_time":"2025-07-29T00:15:12Z","source_id":"1","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"cat_id invalid"}
+{"domain":"testing.cldlkp.bllen7.com/home","cat_id":"34,586,549","update_time":"2025-07-29T00:15:12Z","source_id":"1","create_time":"2025-07-18T14:30:00Z","is_ex_match":"Y","comments":"cat_id 549+++"}

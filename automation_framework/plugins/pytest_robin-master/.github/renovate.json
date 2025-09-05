@@ -1,0 +1,53 @@
+{
+  "extends": ["group:allNonMajor"],
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "ignoreDeps": [],
+  "prConcurrentLimit": 10,
+  "prCreation": "immediate",
+  "branchConcurrentLimit": 0,
+  "prCommitsPerRunLimit": 30,
+  "dependencyDashboard": true,
+  "schedule": [
+    "every weekend"
+  ],
+  "packageRules": [
+    {
+        "description": "lockFileMaintenance",
+        "matchUpdateTypes": [
+            "digest",
+            "lockFileMaintenance",
+            "major",
+            "minor",
+            "patch",
+            "pin"
+        ],
+        "dependencyDashboardApproval": false,
+        "stabilityDays": 0
+    },
+    {
+      "groupName": "Docker containers",
+      "matchDatasources": [
+        "docker"
+      ]
+    },
+    {
+      "groupName": "Pypi packages",
+      "matchDatasources": [
+        "pypi"
+      ]
+    },
+    {
+      "description": "minor",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "description": "do not pin digests for .drone.yml",
+      "matchPaths": [
+        ".drone.yml"
+      ],
+      "pinDigests": false
+    }
+]
+}

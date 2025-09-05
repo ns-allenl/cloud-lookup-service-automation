@@ -1,0 +1,15 @@
+---
+version: 2
+registries:
+  github:
+    type: git
+    url: https://github.com
+    username: x-access-token
+    password: ${{secrets.DEPENDABOT_PRIVATE_ACCESS_TOKEN}}
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    registries:
+      - github
+    schedule:
+      interval: "daily"

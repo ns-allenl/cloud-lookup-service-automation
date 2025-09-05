@@ -1,0 +1,2 @@
+# Include the pydoc files
+recursive-include docs/_build/html *
